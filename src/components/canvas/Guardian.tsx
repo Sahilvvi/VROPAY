@@ -178,7 +178,9 @@ function buildShape(): { shape: Float32Array; seed: Float32Array; size: Float32A
 const _pos = new THREE.Vector3();
 const _tangent = new THREE.Vector3();
 const _lookTarget = new THREE.Vector3();
+const _accent = new THREE.Color();
 const FINALE_ANCHOR = new THREE.Vector3(...CHAPTERS[7].anchor);
+const ACCENTS = CHAPTERS.map((c) => new THREE.Color(c.palette.accent));
 
 export default function Guardian() {
   const group = useRef<THREE.Group>(null);
@@ -250,6 +252,12 @@ export default function Guardian() {
 
     material.uniforms.uTime.value = t;
     material.uniforms.uAscend.value = ascend;
+
+    // the guardian takes on the color of each world it enters
+    const f = THREE.MathUtils.clamp(smooth * CHAPTERS.length - 0.5, 0, CHAPTERS.length - 1);
+    const ci = Math.min(CHAPTERS.length - 2, Math.floor(f));
+    _accent.copy(ACCENTS[ci]).lerp(ACCENTS[ci + 1], f - ci);
+    (material.uniforms.uColorEdge.value as THREE.Color).lerp(_accent, 1 - Math.exp(-2 * delta));
 
     if (core.current) {
       const pulse = 1 + Math.sin(t * 2.2) * 0.15;

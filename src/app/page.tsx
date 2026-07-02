@@ -24,7 +24,7 @@ export default function Home() {
   }, []);
 
   if (reducedMotion === null) {
-    return <div className="fixed inset-0 bg-[#030312]" aria-hidden="true" />;
+    return <div className="fixed inset-0 bg-[#120e33]" aria-hidden="true" />;
   }
 
   if (reducedMotion) {

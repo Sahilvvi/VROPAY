@@ -5,12 +5,14 @@
  */
 
 export interface ChapterPalette {
-  /** scene background color */
+  /** deep base color (loader, page shell) */
   bg: string;
   /** fog color */
   fog: string;
   /** dominant glow / accent color */
   accent: string;
+  /** gradient sky: zenith, horizon and nadir colors */
+  sky: { top: string; mid: string; bottom: string };
 }
 
 export interface Chapter {
@@ -34,7 +36,12 @@ export const CHAPTERS: Chapter[] = [
     kicker: "Chapter I — Birth of Consciousness",
     title: "Before thought, there was awareness.",
     body: "In the silence between stars, something stirs. A single spark of consciousness — the same spark that looks through your eyes right now. ourdearfaith begins here: at the source.",
-    palette: { bg: "#030312", fog: "#06061e", accent: "#ffd27a" },
+    palette: {
+      bg: "#120e33",
+      fog: "#5d47b8",
+      accent: "#ffd27a",
+      sky: { top: "#342879", mid: "#7059d1", bottom: "#1d1650" },
+    },
     anchor: [0, -1.5, -16],
     camera: [0, 0.5, 9],
     note: 110.0, // A2
@@ -50,7 +57,12 @@ export const CHAPTERS: Chapter[] = [
       "Vedic Wisdom & the Bhagavad Gita",
       "Ayurveda · Yoga · Astrology",
     ],
-    palette: { bg: "#070318", fog: "#0b0526", accent: "#8f7bff" },
+    palette: {
+      bg: "#1a1252",
+      fog: "#6a4fd0",
+      accent: "#c9b8ff",
+      sky: { top: "#251a6e", mid: "#7a5ce8", bottom: "#1a1252" },
+    },
     anchor: [14, 2, -48],
     camera: [6, 2, -31],
     note: 98.0, // G2
@@ -66,7 +78,12 @@ export const CHAPTERS: Chapter[] = [
       "An open knowledge library for every path",
       "A dedicated AI guide for every subject",
     ],
-    palette: { bg: "#020b16", fog: "#04121f", accent: "#5ee6d0" },
+    palette: {
+      bg: "#06344a",
+      fog: "#178f9b",
+      accent: "#7dfce6",
+      sky: { top: "#0a4c66", mid: "#1fa3a8", bottom: "#06344a" },
+    },
     anchor: [-14, 3, -88],
     camera: [-6, 3, -71],
     note: 123.47, // B2
@@ -82,7 +99,12 @@ export const CHAPTERS: Chapter[] = [
       "Loss & Life Transition — support through change",
       "Life Balance & Growth — navigation for every stage",
     ],
-    palette: { bg: "#03140f", fog: "#062019", accent: "#7dffb2" },
+    palette: {
+      bg: "#0a4034",
+      fog: "#3aa87e",
+      accent: "#b4ffd2",
+      sky: { top: "#0e5c46", mid: "#46bd8e", bottom: "#0a4034" },
+    },
     anchor: [12, 9, -128],
     camera: [4, 8, -111],
     note: 130.81, // C3
@@ -97,7 +119,12 @@ export const CHAPTERS: Chapter[] = [
       "Modern Science — Quantum Physics, Neuroscience",
       "Transformation — Psychology, Energy & Healing",
     ],
-    palette: { bg: "#0a0616", fog: "#100a24", accent: "#ffb35e" },
+    palette: {
+      bg: "#2a1c5e",
+      fog: "#a06a3a",
+      accent: "#ffc46b",
+      sky: { top: "#3a2a7e", mid: "#d08a3e", bottom: "#2a1c5e" },
+    },
     anchor: [-14, 5, -168],
     camera: [-6, 5, -151],
     note: 146.83, // D3
@@ -113,7 +140,12 @@ export const CHAPTERS: Chapter[] = [
       "Multi-concept community cafés — Jodhpur to the world",
       "Tools, visibility and mentoring to help you grow",
     ],
-    palette: { bg: "#160903", fog: "#1f0e05", accent: "#ffc46b" },
+    palette: {
+      bg: "#401c46",
+      fog: "#c96448",
+      accent: "#ffd08a",
+      sky: { top: "#6e2f5a", mid: "#e8784e", bottom: "#401c46" },
+    },
     anchor: [12, 1, -208],
     camera: [3.5, 6.5, -189],
     note: 164.81, // E3
@@ -128,7 +160,12 @@ export const CHAPTERS: Chapter[] = [
       "Inner-engineering programs and mindful stays",
       "For seekers, couples, solo travellers and teams",
     ],
-    palette: { bg: "#150a14", fog: "#2b1420", accent: "#ff9e6b" },
+    palette: {
+      bg: "#2a4a8e",
+      fog: "#e08a58",
+      accent: "#ffe0a8",
+      sky: { top: "#3f6ab8", mid: "#ffa25e", bottom: "#2a4a8e" },
+    },
     anchor: [0, 4, -248],
     camera: [0, 3.5, -231],
     note: 196.0, // G3
@@ -138,7 +175,12 @@ export const CHAPTERS: Chapter[] = [
     kicker: "Chapter VIII — The Invitation",
     title: "Begin your journey.",
     body: "The guardian becomes light. The light becomes you. Learning, community, healing, livelihood and retreat — one complete map for conscious living, waiting for your first step.",
-    palette: { bg: "#0b0714", fog: "#171029", accent: "#ffe9b0" },
+    palette: {
+      bg: "#7a68c9",
+      fog: "#d9c2ee",
+      accent: "#fff3d2",
+      sky: { top: "#9a8ade", mid: "#ffd9a8", bottom: "#7a68c9" },
+    },
     anchor: [0, 8, -290],
     camera: [0, 7, -273],
     note: 220.0, // A3

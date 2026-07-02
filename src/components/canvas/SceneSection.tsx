@@ -18,7 +18,7 @@ interface Props {
  * is far enough away — a scroll-driven culling system so only the
  * neighbourhood of the current chapter is ever rendered.
  */
-export default function SceneSection({ index, children, cullRange = 1.6 }: Props) {
+export default function SceneSection({ index, children, cullRange = 2.4 }: Props) {
   const group = useRef<THREE.Group>(null);
   const anchor = CHAPTERS[index].anchor;
 

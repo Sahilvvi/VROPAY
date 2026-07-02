@@ -66,12 +66,19 @@ function ChapterBlock({ chapter, index }: { chapter: Chapter; index: number }) {
         className="max-w-xl rounded-[48px] px-8 py-10 -mx-8"
         style={{
           background:
-            "radial-gradient(ellipse 75% 60% at center, rgba(2,2,14,0.55), rgba(2,2,14,0.25) 55%, transparent 75%)",
+            "radial-gradient(ellipse 75% 60% at center, rgba(8,6,28,0.62), rgba(8,6,28,0.3) 55%, transparent 75%)",
         }}
       >
-        <p className="kicker mb-5" style={{ color: chapter.palette.accent }}>
+        <p className="kicker mb-3" style={{ color: chapter.palette.accent }}>
           {chapter.kicker}
         </p>
+        <div
+          className={`h-px w-14 mb-5 ${side === "center" ? "mx-auto" : side === "end" ? "ml-auto" : ""}`}
+          style={{
+            background: `linear-gradient(90deg, transparent, ${chapter.palette.accent}, transparent)`,
+          }}
+          aria-hidden="true"
+        />
         {isHero ? (
           <>
             <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-light leading-[1.04] text-glow">

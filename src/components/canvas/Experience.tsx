@@ -7,6 +7,10 @@ import { useApp } from "@/lib/store";
 
 import CameraRig from "./CameraRig";
 import Atmosphere from "./Atmosphere";
+import SkyDome from "./SkyDome";
+import PathOfLight from "./PathOfLight";
+import Aurora from "./Aurora";
+import CursorGlow from "./CursorGlow";
 import Starfield from "./Starfield";
 import Guardian from "./Guardian";
 import SceneSection from "./SceneSection";
@@ -57,8 +61,12 @@ export default function Experience() {
         <Suspense fallback={null}>
           <CameraRig />
           <Atmosphere />
+          <SkyDome />
+          <Aurora />
+          <PathOfLight />
           <Starfield />
           <Guardian />
+          <CursorGlow />
 
           {SCENES.map((Scene, i) => (
             <SceneSection key={i} index={i}>
@@ -67,8 +75,8 @@ export default function Experience() {
           ))}
 
           <EffectComposer multisampling={0}>
-            <Bloom intensity={1.15} luminanceThreshold={0.14} luminanceSmoothing={0.5} mipmapBlur radius={0.8} />
-            <Vignette eskil={false} offset={0.16} darkness={0.82} />
+            <Bloom intensity={0.9} luminanceThreshold={0.55} luminanceSmoothing={0.4} mipmapBlur radius={0.75} />
+            <Vignette eskil={false} offset={0.14} darkness={0.62} />
           </EffectComposer>
         </Suspense>
       </Canvas>

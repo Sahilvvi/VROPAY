@@ -6,7 +6,7 @@ import { CHAPTERS } from "@/lib/chapters";
  */
 export default function ReducedMotionFallback() {
   return (
-    <main className="min-h-screen bg-[#050414] text-white/85 px-6 sm:px-12 py-20">
+    <main className="min-h-screen bg-[#161042] text-white/90 px-6 sm:px-12 py-20">
       <div className="max-w-2xl mx-auto">
         <header className="mb-20 text-center">
           <p className="text-amber-200/80 text-xs tracking-[0.4em] uppercase mb-6">

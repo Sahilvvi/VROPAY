@@ -48,7 +48,7 @@ export default function Loader() {
     <div
       aria-label="Loading the experience"
       role="status"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030312] transition-opacity duration-1000 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#120e33] transition-opacity duration-1000 ${
         leaving ? "opacity-0" : "opacity-100"
       }`}
     >
