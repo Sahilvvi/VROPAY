@@ -15,6 +15,8 @@ export class AmbientAudio {
   private bellTimer: ReturnType<typeof setTimeout> | null = null;
   private currentNote = 110;
   private running = false;
+  private bellMin = 9;
+  private bellMax = 20;
 
   get isRunning() {
     return this.running;
@@ -109,7 +111,7 @@ export class AmbientAudio {
 
     // ---- occasional temple bell ----
     const scheduleBell = () => {
-      const delay = 9000 + Math.random() * 11000;
+      const delay = (this.bellMin + Math.random() * (this.bellMax - this.bellMin)) * 1000;
       this.bellTimer = setTimeout(() => {
         this.strikeBell();
         scheduleBell();
@@ -154,6 +156,15 @@ export class AmbientAudio {
       osc.frequency.cancelScheduledValues(t);
       osc.frequency.setTargetAtTime(freq * ratios[i], t, 2.4);
     });
+  }
+
+  /** Shape the soundscape to the current world: wind level, bell cadence. */
+  setProfile(profile: { wind: number; bellMin: number; bellMax: number }) {
+    this.bellMin = profile.bellMin;
+    this.bellMax = profile.bellMax;
+    if (this.ctx && this.windGain) {
+      this.windGain.gain.setTargetAtTime(profile.wind, this.ctx.currentTime, 2.0);
+    }
   }
 
   setMuted(muted: boolean) {

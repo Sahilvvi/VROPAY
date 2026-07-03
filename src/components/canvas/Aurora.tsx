@@ -83,25 +83,25 @@ export default function Aurora() {
   return (
     <group>
       <Curtain
-        position={[-30, 42, -80]}
+        position={[-30, 42, -90]}
         rotation={[0.35, 0.4, -0.08]}
-        size={[190, 26]}
+        size={[200, 26]}
         colorA="#7dfce6"
         colorB="#c9b8ff"
         speed={0.9}
       />
       <Curtain
-        position={[35, 48, -180]}
+        position={[35, 48, -200]}
         rotation={[0.3, -0.5, 0.1]}
-        size={[210, 30]}
+        size={[220, 30]}
         colorA="#ffd27a"
         colorB="#ff9e9e"
         speed={0.7}
       />
       <Curtain
-        position={[0, 52, -265]}
+        position={[0, 52, -305]}
         rotation={[0.4, 0.1, 0]}
-        size={[170, 24]}
+        size={[180, 24]}
         colorA="#b4ffd2"
         colorB="#ffd9a8"
         speed={1.1}

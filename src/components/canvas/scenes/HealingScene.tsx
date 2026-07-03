@@ -159,7 +159,21 @@ export default function HealingScene() {
         <coneGeometry args={[5, 14, 24, 1, true]} />
       </mesh>
 
+      {/* healing crystals humming on the outer islands */}
+      {[
+        [-5.5, 3.6, -3],
+        [5, 4.3, -4],
+        [3.5, -1.6, 2.5],
+      ].map(([x, y, z], i) => (
+        <mesh key={i} position={[x, y, z]} rotation={[0.3, i * 2.1, 0.2]}>
+          <octahedronGeometry args={[0.34, 0]} />
+          <meshBasicMaterial color="#b4ffd2" transparent opacity={0.85} toneMapped={false} />
+        </mesh>
+      ))}
+
       <Fireflies count={110} color="#aef2c3" area={[16, 9, 14]} size={1.5} speed={0.9} />
+      {/* petals drifting down from unseen blossoms */}
+      <Fireflies count={60} color="#ffc4d8" area={[16, 10, 14]} size={1.6} speed={0.35} rise={-0.3} position={[0, 3, 0]} />
       <pointLight position={[0, 4, 3]} color="#9dffc9" intensity={18} distance={30} decay={2} />
       <directionalLight position={[4, 10, 4]} color="#dfffe9" intensity={1.2} />
     </group>

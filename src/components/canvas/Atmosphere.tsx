@@ -22,7 +22,7 @@ export default function Atmosphere() {
 
   useEffect(() => {
     scene.background = null;
-    scene.fog = new THREE.Fog(CHAPTERS[0].palette.fog, 16, 115);
+    scene.fog = new THREE.Fog(CHAPTERS[0].palette.fog, 14, 68);
     return () => {
       scene.fog = null;
     };

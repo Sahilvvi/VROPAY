@@ -63,10 +63,10 @@ function ChapterBlock({ chapter, index }: { chapter: Chapter; index: number }) {
       style={{ opacity: index === 0 ? 1 : 0, willChange: "opacity, transform" }}
     >
       <div
-        className="max-w-xl rounded-[48px] px-8 py-10 -mx-8"
+        className={`max-w-xl px-8 py-10 -mx-8 ${chapter.ui.card}`}
         style={{
           background:
-            "radial-gradient(ellipse 75% 60% at center, rgba(8,6,28,0.62), rgba(8,6,28,0.3) 55%, transparent 75%)",
+            "radial-gradient(ellipse 78% 64% at center, rgba(8,6,28,0.72), rgba(8,6,28,0.38) 55%, transparent 78%)",
         }}
       >
         <p className="kicker mb-3" style={{ color: chapter.palette.accent }}>
@@ -89,7 +89,9 @@ function ChapterBlock({ chapter, index }: { chapter: Chapter; index: number }) {
             </p>
           </>
         ) : (
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] text-glow">
+          <h2
+            className={`font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] text-glow ${chapter.ui.title}`}
+          >
             {chapter.title}
           </h2>
         )}

@@ -15,23 +15,26 @@ import Starfield from "./Starfield";
 import Guardian from "./Guardian";
 import SceneSection from "./SceneSection";
 import CosmosScene from "./scenes/CosmosScene";
-import ScienceScene from "./scenes/ScienceScene";
-import CommunityScene from "./scenes/CommunityScene";
+import ForestScene from "./scenes/ForestScene";
+import GalaxyScene from "./scenes/GalaxyScene";
+import TempleScene from "./scenes/TempleScene";
 import HealingScene from "./scenes/HealingScene";
-import LearningScene from "./scenes/LearningScene";
+import LibraryScene from "./scenes/LibraryScene";
 import MarketplaceScene from "./scenes/MarketplaceScene";
+import CafeScene from "./scenes/CafeScene";
 import RetreatScene from "./scenes/RetreatScene";
-import FinaleScene from "./scenes/FinaleScene";
 
+/** Prologue + the eight worlds of PRD sections A–H */
 const SCENES = [
   CosmosScene,
-  ScienceScene,
-  CommunityScene,
+  ForestScene,
+  GalaxyScene,
+  TempleScene,
   HealingScene,
-  LearningScene,
+  LibraryScene,
   MarketplaceScene,
+  CafeScene,
   RetreatScene,
-  FinaleScene,
 ];
 
 /**

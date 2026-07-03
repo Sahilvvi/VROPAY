@@ -39,7 +39,7 @@ export default function Starfield({ count = 2600 }: { count?: number }) {
     const phases = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       // a long tube of stars wrapped around the flight path
-      const z = -320 + Math.random() * 360;
+      const z = -370 + Math.random() * 420;
       const r = 40 + Math.random() * 130;
       const a = Math.random() * Math.PI * 2;
       pos[i * 3] = Math.cos(a) * r;

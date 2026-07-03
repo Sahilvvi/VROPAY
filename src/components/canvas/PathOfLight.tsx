@@ -16,11 +16,14 @@ import { CHAPTERS, CHAPTER_COUNT } from "@/lib/chapters";
 const TUBE_VERT = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vColor;
+  varying float vDepth;
   attribute vec3 color;
   void main() {
     vUv = uv;
     vColor = color;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDepth = -mv.z;
+    gl_Position = projectionMatrix * mv;
   }
 `;
 
@@ -28,11 +31,14 @@ const TUBE_FRAG = /* glsl */ `
   uniform float uTime;
   varying vec2 vUv;
   varying vec3 vColor;
+  varying float vDepth;
   void main() {
     // pulses of light travelling along the thread
     float flow = fract(vUv.x * 40.0 - uTime * 0.35);
     float band = smoothstep(0.0, 0.5, flow) * smoothstep(1.0, 0.5, flow);
-    float alpha = 0.10 + band * 0.5;
+    // the thread dissolves as it nears the eye — never a wall of light
+    float near = smoothstep(1.5, 9.0, vDepth);
+    float alpha = (0.08 + band * 0.42) * near;
     gl_FragColor = vec4(vColor * (0.8 + band), alpha);
   }
 `;
@@ -51,6 +57,7 @@ const DUST_VERT = /* glsl */ `
     vPulse = 0.5 + 0.5 * sin(uTime * 2.0 + aSeed * 94.0);
     vColor = aColor;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vPulse *= smoothstep(1.5, 7.0, -mv.z);
     gl_PointSize = (0.9 + aSeed * 1.5) * (120.0 / -mv.z);
     gl_Position = projectionMatrix * mv;
   }

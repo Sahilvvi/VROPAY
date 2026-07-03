@@ -16,6 +16,7 @@ export default function AudioController() {
         (s) => s.chapter,
         (chapter) => {
           ambientAudio.setNote(CHAPTERS[chapter].note);
+          ambientAudio.setProfile(CHAPTERS[chapter].sound);
         }
       ),
     []

@@ -7,13 +7,14 @@ import { ambientAudio } from "@/lib/audio";
 
 const CHAPTER_LABELS = [
   "Consciousness",
-  "The Bridge",
-  "Community",
+  "Forest",
+  "Galaxy",
+  "Temple",
   "Healing",
-  "Learning",
-  "Marketplace",
-  "Retreat",
-  "Begin",
+  "Library",
+  "Village",
+  "Café",
+  "Enlightenment",
 ];
 
 /**

@@ -28,6 +28,8 @@ const VERT = /* glsl */ `
   attribute float aSize;
   uniform float uTime;
   uniform float uAscend;
+  uniform float uFlapSpeed;
+  uniform float uFlapAmp;
   varying float vGlow;
   varying float vCore;
 
@@ -36,8 +38,9 @@ const VERT = /* glsl */ `
     float wing = smoothstep(0.35, 2.6, abs(p.x));
     float tail = smoothstep(-1.0, -4.5, p.z);
 
-    // phoenix wing-beat: amplitude grows toward the wingtips
-    float flap = sin(uTime * 1.7 + abs(p.x) * 1.2) * 0.34 * wing;
+    // phoenix wing-beat: amplitude grows toward the wingtips.
+    // speed & amplitude are the guardian's mood — walking, soaring, meditating
+    float flap = sin(uTime * 1.7 * uFlapSpeed + abs(p.x) * 1.2) * 0.34 * uFlapAmp * wing;
     p.y += flap;
     p.z += flap * 0.25;
 
@@ -179,8 +182,23 @@ const _pos = new THREE.Vector3();
 const _tangent = new THREE.Vector3();
 const _lookTarget = new THREE.Vector3();
 const _accent = new THREE.Color();
-const FINALE_ANCHOR = new THREE.Vector3(...CHAPTERS[7].anchor);
+const LAST = CHAPTERS.length - 1;
+const FINALE_ANCHOR = new THREE.Vector3(...CHAPTERS[LAST].anchor);
 const ACCENTS = CHAPTERS.map((c) => new THREE.Color(c.palette.accent));
+
+/** guardian mood at fractional chapter position f */
+function moodAt(f: number) {
+  const i = Math.min(LAST - 1, Math.floor(f));
+  const t = Math.min(1, Math.max(0, f - i));
+  const a = CHAPTERS[i].guardian;
+  const b = CHAPTERS[i + 1].guardian;
+  return {
+    altitude: a.altitude + (b.altitude - a.altitude) * t,
+    sway: a.sway + (b.sway - a.sway) * t,
+    flapSpeed: a.flapSpeed + (b.flapSpeed - a.flapSpeed) * t,
+    flapAmp: a.flapAmp + (b.flapAmp - a.flapAmp) * t,
+  };
+}
 
 export default function Guardian() {
   const group = useRef<THREE.Group>(null);
@@ -200,6 +218,8 @@ export default function Guardian() {
         uTime: { value: 0 },
         uAscend: { value: 0 },
         uOpacity: { value: 1 },
+        uFlapSpeed: { value: 1 },
+        uFlapAmp: { value: 1 },
         uColorCore: { value: new THREE.Color("#ffdf9e") },
         uColorEdge: { value: new THREE.Color("#8f7bff") },
       },
@@ -216,7 +236,7 @@ export default function Guardian() {
         map: getGlowTexture(),
         color: new THREE.Color("#ffe7b0"),
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.55,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       }),
@@ -233,13 +253,17 @@ export default function Guardian() {
     lookCurve.getPoint(Math.min(1, u + 0.05), _pos);
     lookCurve.getTangent(Math.min(1, u + 0.05), _tangent);
 
-    // graceful figure-eight drift, riding high so the words stay clear
-    _pos.x += Math.sin(t * 0.45) * 1.3 + 2.2;
-    _pos.y += Math.sin(t * 0.8) * 0.6 + 2.6;
+    // the guardian's mood shifts with each world: walking low among
+    // forest roots, soaring through the galaxy, sitting almost still
+    // in meditation above the healing islands
+    const f = THREE.MathUtils.clamp(smooth * CHAPTERS.length - 0.5, 0, LAST);
+    const mood = moodAt(f);
+    _pos.x += Math.sin(t * 0.45) * mood.sway + 2.2;
+    _pos.y += Math.sin(t * 0.8 * mood.flapSpeed) * 0.5 * mood.sway + mood.altitude;
     _pos.z += Math.cos(t * 0.3) * 0.4;
 
     // finale — glide to the point of transformation
-    const ascend = THREE.MathUtils.smoothstep(chapterLocal(smooth, 7), 0.15, 0.8);
+    const ascend = THREE.MathUtils.smoothstep(chapterLocal(smooth, LAST), 0.15, 0.8);
     if (ascend > 0) {
       _pos.lerp(FINALE_ANCHOR, ascend);
     }
@@ -252,18 +276,19 @@ export default function Guardian() {
 
     material.uniforms.uTime.value = t;
     material.uniforms.uAscend.value = ascend;
+    material.uniforms.uFlapSpeed.value = mood.flapSpeed;
+    material.uniforms.uFlapAmp.value = mood.flapAmp;
 
     // the guardian takes on the color of each world it enters
-    const f = THREE.MathUtils.clamp(smooth * CHAPTERS.length - 0.5, 0, CHAPTERS.length - 1);
     const ci = Math.min(CHAPTERS.length - 2, Math.floor(f));
     _accent.copy(ACCENTS[ci]).lerp(ACCENTS[ci + 1], f - ci);
     (material.uniforms.uColorEdge.value as THREE.Color).lerp(_accent, 1 - Math.exp(-2 * delta));
 
     if (core.current) {
       const pulse = 1 + Math.sin(t * 2.2) * 0.15;
-      const s = (1.6 + ascend * 1.3) * pulse;
+      const s = (1.3 + ascend * 1.3) * pulse;
       core.current.scale.setScalar(s);
-      coreMaterial.opacity = 0.7 - ascend * 0.25;
+      coreMaterial.opacity = 0.5 - ascend * 0.2;
     }
   });
 
@@ -271,7 +296,7 @@ export default function Guardian() {
     <group ref={group} scale={1.5}>
       <points geometry={geometry} material={material} frustumCulled={false} />
       <sprite ref={core} material={coreMaterial} position={[0, 0.15, 0.2]} />
-      <pointLight color="#ffd9a0" intensity={14} distance={26} decay={2} />
+      <pointLight color="#ffd9a0" intensity={10} distance={24} decay={2} />
     </group>
   );
 }
